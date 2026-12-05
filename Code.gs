@@ -179,11 +179,13 @@ const TABS = [
     { name: 'Claude Code', url: gn('Claude Code') },
     { name: 'Anthropic', url: gn('Anthropic') },
   ]},
-  { id: 'gizmodo', name: 'ギズモード', color: '#a84a4a', feeds: [
-    { name: 'ギズモード', url: 'https://www.gizmodo.jp/feed/index.xml' },
-  ]},
-  { id: 'rocket', name: 'ロケニュー', color: '#9a6b3c', feeds: [
+  // 読み物：ロケニューとギズモードの2タブをまとめて、軽い読み物の媒体を足した（2026-12-05 iller「それらまとめた読み物のタブがほしい」「ギズモードもその中でいい」）
+  { id: 'read', name: '読み物', color: '#9a6b3c', feeds: [
     { name: 'ロケットニュース24', url: 'https://rocketnews24.com/feed/' },
+    { name: 'ギズモード', url: 'https://www.gizmodo.jp/feed/index.xml' },
+    { name: 'カラパイア', url: 'https://karapaia.com/feed' },
+    { name: 'ナゾロジー', url: 'https://nazology.kusuguru.co.jp/feed' },
+    { name: 'らばQ', url: 'http://labaq.com/index.rdf' },
   ]},
   { id: 'car', name: '自動車', color: '#6b6f8a', feeds: [
     { name: 'Car Watch', url: 'https://car.watch.impress.co.jp/data/rss/1.0/car/feed.rdf' },
