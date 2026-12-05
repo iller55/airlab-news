@@ -191,7 +191,7 @@ const TABS = [
   // mix: 新しい順ではなく媒体ごとの順繰りで並べる（本数の多いテクノロジーの媒体に、ロケニューやカラパイアが埋もれるため。
   //      2026-12-05 iller「お前の言う通りの事態だ」）。w は 1 巡で出す本数。軽い読み物の 4 媒体は 2 本ずつ、ほかは 1 本ずつ
   { id: 'read', name: '読み物', color: '#9a6b3c', mix: true,
-    dropSrc: /^Impress Watch$/,   // フィードを外しただけだと、前回までに貯めた記事が最大 4 日残る。貯めた分もここで捨てる
+    dropSrc: /^(Impress Watch|BRIDGE)$/,   // フィードを外しただけだと、前回までに貯めた記事が最大 4 日残る。貯めた分もここで捨てる
     feeds: [
     { name: 'ロケットニュース24', url: 'https://rocketnews24.com/feed/', w: 2 },
     { name: 'ギズモード', url: 'https://www.gizmodo.jp/feed/index.xml' },
@@ -199,12 +199,11 @@ const TABS = [
     { name: 'ナゾロジー', url: 'https://nazology.kusuguru.co.jp/feed', w: 2 },
     { name: 'らばQ', url: 'http://labaq.com/index.rdf', w: 2 },
     // テクノロジーのタブもここにまとめた（2026-12-05 iller「テクノロジーも読み物に入れちゃって」）
-    // Impress Watch は外した（2026-12-05 iller「impressいらないな」）
+    // Impress Watch と BRIDGE は外した（2026-12-05 iller「impressいらないな」「bridgeもいらん」）
     { name: 'ITmedia', url: 'https://rss.itmedia.co.jp/rss/2.0/news_bursts.xml' },
     { name: 'CNET Japan', url: 'https://feeds.japan.cnet.com/rss/cnet/all.rdf' },
     { name: 'GIGAZINE', url: 'https://gigazine.net/news/rss_2.0/' },
     { name: 'テクノエッジ', url: 'https://www.techno-edge.net/rss20/index.rdf' },
-    { name: 'BRIDGE', url: 'https://thebridge.jp/feed' },
   ]},
   { id: 'car', name: '自動車', color: '#6b6f8a', feeds: [
     { name: 'Car Watch', url: 'https://car.watch.impress.co.jp/data/rss/1.0/car/feed.rdf' },
