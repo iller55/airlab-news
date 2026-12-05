@@ -164,14 +164,6 @@ const TABS = [
     { name: '時事通信', url: gn('site:jiji.com 政治') },
     { name: '読売新聞', url: gn('site:yomiuri.co.jp 政治') },
   ]},
-  { id: 'tech', name: 'テクノロジー', color: '#5d5f9e', feeds: [
-    { name: 'ITmedia', url: 'https://rss.itmedia.co.jp/rss/2.0/news_bursts.xml' },
-    { name: 'Impress Watch', url: 'https://www.watch.impress.co.jp/data/rss/1.0/ipw/feed.rdf' },
-    { name: 'CNET Japan', url: 'https://feeds.japan.cnet.com/rss/cnet/all.rdf' },
-    { name: 'GIGAZINE', url: 'https://gigazine.net/news/rss_2.0/' },
-    { name: 'テクノエッジ', url: 'https://www.techno-edge.net/rss20/index.rdf' },
-    { name: 'BRIDGE', url: 'https://thebridge.jp/feed' },
-  ]},
   { id: 'claude', name: 'Claude', color: '#a75d3f',
     dropSrc: /BigGo|Moomoo|moomoo|BeInCrypto|Investing\.com|株探|みんかぶ|Kabutan|FX/,   // 株・暗号資産の宣伝サイトは外す
     feeds: [
@@ -179,13 +171,20 @@ const TABS = [
     { name: 'Claude Code', url: gn('Claude Code') },
     { name: 'Anthropic', url: gn('Anthropic') },
   ]},
-  // 読み物：ロケニューとギズモードの2タブをまとめて、軽い読み物の媒体を足した（2026-12-05 iller「それらまとめた読み物のタブがほしい」「ギズモードもその中でいい」）
+  // 読み物：ロケニュー・ギズモード・テクノロジーの3タブをまとめて、軽い読み物の媒体を足した（2026-12-05 iller「それらまとめた読み物のタブがほしい」「ギズモードもその中でいい」）
   { id: 'read', name: '読み物', color: '#9a6b3c', feeds: [
     { name: 'ロケットニュース24', url: 'https://rocketnews24.com/feed/' },
     { name: 'ギズモード', url: 'https://www.gizmodo.jp/feed/index.xml' },
     { name: 'カラパイア', url: 'https://karapaia.com/feed' },
     { name: 'ナゾロジー', url: 'https://nazology.kusuguru.co.jp/feed' },
     { name: 'らばQ', url: 'http://labaq.com/index.rdf' },
+    // テクノロジーのタブもここにまとめた（2026-12-05 iller「テクノロジーも読み物に入れちゃって」）
+    { name: 'ITmedia', url: 'https://rss.itmedia.co.jp/rss/2.0/news_bursts.xml' },
+    { name: 'Impress Watch', url: 'https://www.watch.impress.co.jp/data/rss/1.0/ipw/feed.rdf' },
+    { name: 'CNET Japan', url: 'https://feeds.japan.cnet.com/rss/cnet/all.rdf' },
+    { name: 'GIGAZINE', url: 'https://gigazine.net/news/rss_2.0/' },
+    { name: 'テクノエッジ', url: 'https://www.techno-edge.net/rss20/index.rdf' },
+    { name: 'BRIDGE', url: 'https://thebridge.jp/feed' },
   ]},
   { id: 'car', name: '自動車', color: '#6b6f8a', feeds: [
     { name: 'Car Watch', url: 'https://car.watch.impress.co.jp/data/rss/1.0/car/feed.rdf' },
