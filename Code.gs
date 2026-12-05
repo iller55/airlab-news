@@ -197,8 +197,8 @@ const TABS = [
     { name: 'ナゾロジー', url: 'https://nazology.kusuguru.co.jp/feed', w: 2 },
     { name: 'らばQ', url: 'http://labaq.com/index.rdf', w: 2 },
     // テクノロジーのタブもここにまとめた（2026-12-05 iller「テクノロジーも読み物に入れちゃって」）
+    // Impress Watch は外した（2026-12-05 iller「impressいらないな」）
     { name: 'ITmedia', url: 'https://rss.itmedia.co.jp/rss/2.0/news_bursts.xml' },
-    { name: 'Impress Watch', url: 'https://www.watch.impress.co.jp/data/rss/1.0/ipw/feed.rdf' },
     { name: 'CNET Japan', url: 'https://feeds.japan.cnet.com/rss/cnet/all.rdf' },
     { name: 'GIGAZINE', url: 'https://gigazine.net/news/rss_2.0/' },
     { name: 'テクノエッジ', url: 'https://www.techno-edge.net/rss20/index.rdf' },
