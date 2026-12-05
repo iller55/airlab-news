@@ -82,6 +82,22 @@ function onlyPolitics_(s, it) {
   return true;
 }
 
+// 媒体ごとの順繰りに並べ直す。items は新しい順で渡す。1 巡ごとに各媒体から w 本（無指定は 1 本）ずつ取り、巡の中は新しい順。
+// 上限で切るのはこの後なので、本数の少ない媒体は全部残り、多い媒体の古いぶんから落ちる
+function mixBySource_(items, feeds) {
+  const w = {}; (feeds || []).forEach(f => { w[f.name] = f.w || 1; });
+  const q = {}; const order = [];
+  items.forEach(it => { if (!q[it.s]) { q[it.s] = []; order.push(it.s); } q[it.s].push(it); });
+  const out = [];
+  while (out.length < items.length) {
+    const round = [];
+    order.forEach(s => { for (let i = 0; i < (w[s] || 1) && q[s].length; i++) round.push(q[s].shift()); });
+    round.sort((a, b) => (b.d || 0) - (a.d || 0));
+    Array.prototype.push.apply(out, round);
+  }
+  return out;
+}
+
 // ルールは正規表現でも関数でもいい
 function hit_(rule, s, it) { return typeof rule === 'function' ? !!rule(s, it) : rule.test(s); }
 
@@ -172,12 +188,14 @@ const TABS = [
     { name: 'Anthropic', url: gn('Anthropic') },
   ]},
   // 読み物：ロケニュー・ギズモード・テクノロジーの3タブをまとめて、軽い読み物の媒体を足した（2026-12-05 iller「それらまとめた読み物のタブがほしい」「ギズモードもその中でいい」）
-  { id: 'read', name: '読み物', color: '#9a6b3c', feeds: [
-    { name: 'ロケットニュース24', url: 'https://rocketnews24.com/feed/' },
+  // mix: 新しい順ではなく媒体ごとの順繰りで並べる（本数の多いテクノロジーの媒体に、ロケニューやカラパイアが埋もれるため。
+  //      2026-12-05 iller「お前の言う通りの事態だ」）。w は 1 巡で出す本数。軽い読み物の 4 媒体は 2 本ずつ、ほかは 1 本ずつ
+  { id: 'read', name: '読み物', color: '#9a6b3c', mix: true, feeds: [
+    { name: 'ロケットニュース24', url: 'https://rocketnews24.com/feed/', w: 2 },
     { name: 'ギズモード', url: 'https://www.gizmodo.jp/feed/index.xml' },
-    { name: 'カラパイア', url: 'https://karapaia.com/feed' },
-    { name: 'ナゾロジー', url: 'https://nazology.kusuguru.co.jp/feed' },
-    { name: 'らばQ', url: 'http://labaq.com/index.rdf' },
+    { name: 'カラパイア', url: 'https://karapaia.com/feed', w: 2 },
+    { name: 'ナゾロジー', url: 'https://nazology.kusuguru.co.jp/feed', w: 2 },
+    { name: 'らばQ', url: 'http://labaq.com/index.rdf', w: 2 },
     // テクノロジーのタブもここにまとめた（2026-12-05 iller「テクノロジーも読み物に入れちゃって」）
     { name: 'ITmedia', url: 'https://rss.itmedia.co.jp/rss/2.0/news_bursts.xml' },
     { name: 'Impress Watch', url: 'https://www.watch.impress.co.jp/data/rss/1.0/ipw/feed.rdf' },
@@ -391,8 +409,10 @@ function refreshBody_(start) {
         for (let i = 0; i < list.length; i++) if (simGrams_(list[i], g) >= 0.75) return false;
         list.push(g); seen[it.u] = 1; keys.push(k); return true;
       })
-      .sort((a, b) => (b.d || 0) - (a.d || 0))
-      .slice(0, MAX_PER_TAB);
+      .sort((a, b) => (b.d || 0) - (a.d || 0));
+    const tab = TABS.filter(t => t.id === id)[0];
+    if (tab && tab.mix) byTab[id] = mixBySource_(byTab[id], tab.feeds);
+    byTab[id] = byTab[id].slice(0, MAX_PER_TAB);
   });
 
   // トップの「主なニュース」
