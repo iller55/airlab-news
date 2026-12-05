@@ -190,7 +190,9 @@ const TABS = [
   // 読み物：ロケニュー・ギズモード・テクノロジーの3タブをまとめて、軽い読み物の媒体を足した（2026-12-05 iller「それらまとめた読み物のタブがほしい」「ギズモードもその中でいい」）
   // mix: 新しい順ではなく媒体ごとの順繰りで並べる（本数の多いテクノロジーの媒体に、ロケニューやカラパイアが埋もれるため。
   //      2026-12-05 iller「お前の言う通りの事態だ」）。w は 1 巡で出す本数。軽い読み物の 4 媒体は 2 本ずつ、ほかは 1 本ずつ
-  { id: 'read', name: '読み物', color: '#9a6b3c', mix: true, feeds: [
+  { id: 'read', name: '読み物', color: '#9a6b3c', mix: true,
+    dropSrc: /^Impress Watch$/,   // フィードを外しただけだと、前回までに貯めた記事が最大 4 日残る。貯めた分もここで捨てる
+    feeds: [
     { name: 'ロケットニュース24', url: 'https://rocketnews24.com/feed/', w: 2 },
     { name: 'ギズモード', url: 'https://www.gizmodo.jp/feed/index.xml' },
     { name: 'カラパイア', url: 'https://karapaia.com/feed', w: 2 },
